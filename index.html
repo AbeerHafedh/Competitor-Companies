@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تقرير الأنظمة المنافسة حسب المناطق</title>
+<title>لوحة معلومات الأنظمة المنافسة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -92,13 +92,13 @@
   }
   .section-title::after { content: ""; flex: 1; height: 1px; background: rgba(242,234,217,0.2); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; }
 
   .card {
     background: var(--paper); border-radius: 4px;
     box-shadow: 0 18px 40px -18px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.05);
     position: relative; opacity: 0; transform: translateY(18px);
-    animation: rise .6s ease forwards; animation-delay: calc(var(--i) * 0.035s);
+    animation: rise .6s ease forwards; animation-delay: calc(var(--i) * 0.025s);
   }
   @keyframes rise { to { opacity: 1; transform: translateY(0); } }
 
@@ -121,41 +121,58 @@
   .field--pers { background: rgba(148,138,168,0.15); color: var(--muted); border: 1px solid rgba(148,138,168,0.35); }
   .field--unknown { background: rgba(148,138,168,0.1); color: var(--muted); border: 1px dashed rgba(148,138,168,0.35); }
 
-  .stamp {
-    display: inline-flex; flex-direction: column; align-items: center; text-align: center;
-    border: 2.5px solid var(--stamp); color: var(--stamp); border-radius: 10px; padding: 12px 18px;
-    transform: rotate(-3.5deg); position: relative; margin-bottom: 18px;
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 12px;
   }
-  .stamp::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--stamp); border-radius: 7px; opacity: .55; }
-  .stamp--empty { color: var(--muted); border-color: var(--muted); }
-  .stamp--empty::before { border-color: var(--muted); }
-  .stamp__eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .08em; }
-  .stamp__name { font-family: 'Amiri', serif; font-weight: 700; font-size: 22px; margin-top: 2px; }
-  .stamp__sub { font-family: 'Tajawal', sans-serif; font-size: 11px; margin-top: 3px; color: var(--ink-soft); }
-  .stamp--empty .stamp__sub { color: var(--muted); }
+  .info-grid .label { color: var(--ink-soft); font-weight: 300; }
+  .info-grid .value { color: var(--ink); font-weight: 500; }
 
-  .bars { margin-top: 4px; }
-  .bar-row { display: grid; grid-template-columns: 1fr 90px 22px; align-items: center; gap: 10px; padding: 5px 0; font-size: 12.5px; }
-  .bar-label { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bar-track { background: var(--paper-2); height: 6px; border-radius: 4px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--gold); border-radius: 4px; }
-  .bar-fill.bar--top { background: var(--stamp); }
-  .bar-count { font-family: 'IBM Plex Mono', monospace; color: var(--ink); text-align: center; }
-
-  /* systems x field panel */
-  .sysfield-panel {
-    background: var(--paper); border-radius: 8px; padding: 8px 22px;
-    box-shadow: 0 18px 40px -18px rgba(0,0,0,.5);
+  .price-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--stamp);
+    background: rgba(178,58,46,0.08);
+    padding: 4px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 4px 0;
   }
-  .sysfield-row {
-    display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px;
-    padding: 12px 0; border-bottom: 1px dashed var(--line);
+  .price-badge small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
   }
-  .sysfield-row:last-child { border-bottom: none; }
-  .sysfield-name { font-family: 'Amiri', serif; font-weight: 700; font-size: 16px; color: var(--ink); }
-  .sysfield-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
 
-  /* pricing section */
+  .service-detail {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: var(--paper-2);
+    border-radius: 6px;
+    border-right: 3px solid var(--gold);
+  }
+  .service-detail strong { color: var(--ink); }
+
+  .phone-link {
+    direction: ltr;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--med);
+    text-decoration: none;
+    background: rgba(47,111,94,0.1);
+    padding: 2px 10px;
+    border-radius: 4px;
+  }
+
+  /* Pricing Section */
   .pricing-intro { color: #cfc6e6; font-size: 14.5px; line-height: 1.9; max-width: 760px; margin-bottom: 28px; }
   .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; margin-bottom: 34px; }
   .price-card {
@@ -194,6 +211,40 @@
   .kds-specs li { font-size: 12px; color: var(--ink-soft); border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
   .kds-specs li b { color: var(--ink); display: block; font-size: 11.5px; }
 
+  .comparison-table {
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,.5);
+    overflow-x: auto;
+  }
+  .comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 700px;
+  }
+  .comparison-table th {
+    background: var(--bg-deep);
+    color: var(--paper);
+    padding: 10px 12px;
+    text-align: right;
+    font-weight: 700;
+  }
+  .comparison-table td {
+    padding: 10px 12px;
+    border-bottom: 1px dashed var(--line);
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table .sys-name {
+    font-weight: 700;
+    color: var(--ink);
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+  }
+
   footer { text-align: center; padding: 30px 0 50px; color: #b7ade0; font-size: 12px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .06em; }
 </style>
 </head>
@@ -202,1334 +253,363 @@
 
 <header class="masthead">
   <div class="masthead__top">
-    <div class="masthead__eyebrow">تقرير ميداني — استطلاع أنظمة نقاط البيع المنافسة</div>
+    <div class="masthead__eyebrow">تقرير تحليلي شامل — الأنظمة المنافسة لنقاط البيع</div>
     <div class="analyst-line">
       <span class="analyst-line__avatar"></span>
       <span class="analyst-line__text">
         <span class="analyst-line__name">عبير حافظ</span>
-        <span class="analyst-line__role">إعداد التقرير  31 اب 2026</span>
+        <span class="analyst-line__role">إعداد التقرير · 31 آب 2026</span>
       </span>
     </div>
   </div>
 
-  <h1 class="masthead__title">الأنظمة الأكثر انتشارًا حسب كل منطقة</h1>
+  <h1 class="masthead__title">الأنظمة المنافسة: الأسعار، الخدمات، والقطاعات</h1>
 
-  </header>
+  <div class="masthead__bottom">
+    
+    <div class="stat-strip">
+      <div class="stat"><span class="stat__num">12</span><span class="stat__label">نظام</span></div>
+      <div class="stat"><span class="stat__num">6</span><span class="stat__label">قطاعات</span></div>
+      <div class="stat"><span class="stat__num">10</span><span class="stat__label">شركات وكالة</span></div>
+    </div>
+  </div>
+</header>
 
 <main>
+  <!-- ===== CARDS ===== -->
   <div class="grid">
 
+    <!-- 1. الأمين -->
     <article class="card" style="--i:1">
       <div class="tab">
         <span class="tab__rank">01</span>
-        <h3 class="tab__zone">الكرادة</h3>
-        <span class="tab__total">52 زيارة</span>
+        <h3 class="tab__zone">الأمين</h3>
+        <span class="tab__total">الخيال لتكنولوجيا المعلومات</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 58%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">البيان</span>
-            <span class="stamp__sub">2 من أصل 16 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اخرى</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الميزان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام كي</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كوك بوكس</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">eatix</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام لبناني</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اومكا</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">بوبس</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--comm">توزيع · شركات تجارية</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">1,300$ <small>مرة واحدة</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">لا يوجد</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7710555151" class="phone-link">7710555151</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن السعر:</strong> تدريب + دعم 3 أشهر<br>
+          <strong>خدمات بعد البيع:</strong> بعد 3 أشهر دعم أونلاين مجاني، موقعي 50 ألف للساعة، عقود فني (150$ لكل 8 ساعات) وحسابات (حسب الطلب).
+        </div>
       </div>
     </article>
 
+    <!-- 2. دكسف -->
     <article class="card" style="--i:2">
       <div class="tab">
         <span class="tab__rank">02</span>
-        <h3 class="tab__zone">الرمادي</h3>
-        <span class="tab__total">51 زيارة</span>
+        <h3 class="tab__zone">دكسف</h3>
+        <span class="tab__total">Uruk</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 76%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">حي زووم</span>
-            <span class="stamp__sub">4 من أصل 13 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">حي زووم</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">4</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">INVO</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">السرور</span>
-            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع + سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات · سوبر ماركت · تجزئة</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">500$ <small>للمحلات الصغيرة</small></span><br><span class="price-badge">850$ <small>للشركات الكبيرة</small></span><br><small>مرة واحدة</small></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:771212668" class="phone-link">771212668</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب وصيانة لمدة سنة.<br>
+          <strong>الربط:</strong> أونلاين بدون سيرفر، الفرعية نصف السعر، كونكشن 200$ لكل نسخة.<br>
+          <strong>الدعم:</strong> مجاني على واتساب (كروب خاص)، ضمان البرنامج مدى الحياة. بعد السنة: 50 ألف للزيارة الموقعية.
+        </div>
       </div>
     </article>
 
+    <!-- 3. الميزان -->
     <article class="card" style="--i:3">
       <div class="tab">
         <span class="tab__rank">03</span>
-        <h3 class="tab__zone">الشورجة</h3>
-        <span class="tab__total">43 زيارة</span>
+        <h3 class="tab__zone">الميزان</h3>
+        <span class="tab__total">protech solution</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">البيان</span>
-            <span class="stamp__sub">6 من أصل 29 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">6</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
-            <span class="bar-count">4</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
-            <span class="bar-count">4</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخوارزمي</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">موارد</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اداري</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الاداري</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اخرى</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الامين</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الميزان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الحوسب</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات · تجزئة · SMEs</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">700$ – 500$ <small>مرة واحدة</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7517452848" class="phone-link">7517452848</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب + تنصيب + دعم + تحديثات أسبوعية.<br>
+          <strong>بعد السنة:</strong> عقد سنوي بـ 100$ أو زيارة وحدة بـ 75$.
+        </div>
       </div>
     </article>
 
+    <!-- 4. المربع -->
     <article class="card" style="--i:4">
       <div class="tab">
         <span class="tab__rank">04</span>
-        <h3 class="tab__zone">جميلة</h3>
-        <span class="tab__total">26 زيارة</span>
+        <h3 class="tab__zone">المربع</h3>
+        <span class="tab__total">المربع</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">الامير</span>
-            <span class="stamp__sub">6 من أصل 13 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">6</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اودو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الاداري</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--food">سوبر ماركت · تجزئة</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">975,000 د.ع <small>مرة واحدة</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7850007414" class="phone-link">7850007414</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب وتنصيب مجاني، صيانة ودعم مجاني. تطبيق إدارة.<br>
+          <strong>التفاصيل:</strong> رئيسية 825,000، أونلاين رئيسي 150,000، الفرعية 450 لكل وحدة. بعد السنة: كل حاسبتين 300,000 والثالثة 75,000. صيانة أونلاين مجانية، ضمان 6 أشهر، سيرفر خاص.
+        </div>
       </div>
     </article>
 
+    <!-- 5. الخازن -->
     <article class="card" style="--i:5">
       <div class="tab">
         <span class="tab__rank">05</span>
-        <h3 class="tab__zone">حي الجامعة</h3>
-        <span class="tab__total">26 زيارة</span>
+        <h3 class="tab__zone">الخازن</h3>
+        <span class="tab__total">المعالج الأول</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 65%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">سبيدو</span>
-            <span class="stamp__sub">5 من أصل 20 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">5</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">بيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كارما سوفت</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كيميا</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المعالج الاول</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كبسولة</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البسيط والرائد</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اودو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اودي</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات · تجزئة · سوبر ماركت</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">900,000 د.ع <small>مرة واحدة</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7721101666" class="phone-link">7721101666</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب + شهر دعم.<br>
+          <strong>بعد الشهر:</strong> دعم قد يكون بأجور أو مجاني + عقد صيانة شهري (السعر حسب النظام والشركة).
+        </div>
       </div>
     </article>
 
+    <!-- 6. الإداري -->
     <article class="card" style="--i:6">
       <div class="tab">
         <span class="tab__rank">06</span>
-        <h3 class="tab__zone">كرادة 42</h3>
-        <span class="tab__total">21 زيارة</span>
+        <h3 class="tab__zone">الإداري</h3>
+        <span class="tab__total">Future of Tech</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">سبيدو</span>
-            <span class="stamp__sub">5 من أصل 18 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">5</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ڤالكونس</span>
-            <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ايڤو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">بوب بوكس</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">عراق سوفت</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">بيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الاداري</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--comm">توزيع · شركات تجارية</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">450,000</span><br><span class="price-badge">750,000</span><br><span class="price-badge">1,000,000 د.ع</span><br><small>حسب الخصائص · مرة واحدة</small></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7704830683" class="phone-link">7704830683</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب لكل قسم مع امتحان + تنصيب + دعم 3 أشهر.<br>
+          <strong>الصيانة:</strong> أونلاين مجاني، موقعي 75,000. عقود فني ومحاسبي (متابعة حسابات) تزيد القيمة.
+        </div>
       </div>
     </article>
 
+    <!-- 7. ERP -->
     <article class="card" style="--i:7">
       <div class="tab">
         <span class="tab__rank">07</span>
-        <h3 class="tab__zone">المنصور</h3>
-        <span class="tab__total">18 زيارة</span>
+        <h3 class="tab__zone">ERP</h3>
+        <span class="tab__total">الهادي</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 94%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">نظام خاص</span>
-            <span class="stamp__sub">2 من أصل 7 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كارما سوفت</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--unknown">غير محدد</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">1,750,000 د.ع <small>مرة واحدة</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7835731257" class="phone-link">7835731257</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب ودعم 3 أشهر مجاني.<br>
+          <strong>المميزات:</strong> تقارير نهاية اليوم للمالك. إضافة موديولات حسب الطلب. الصيانة بعد 6 أشهر: 15,000 لكل شهر إضافي. ضمان الأجهزة سنة.
+        </div>
       </div>
     </article>
 
+    <!-- 8. الحوسب -->
     <article class="card" style="--i:8">
       <div class="tab">
         <span class="tab__rank">08</span>
-        <h3 class="tab__zone">عكد النصارى</h3>
-        <span class="tab__total">18 زيارة</span>
+        <h3 class="tab__zone">الحوسب</h3>
+        <span class="tab__total">Nine Soft</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">البيان</span>
-            <span class="stamp__sub">8 من أصل 14 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">8</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">SAP</span>
-            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سما اور</span>
-            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات · سوبر ماركت · تجزئة</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">500,000 د.ع <small>أوفلاين</small></span><br><span class="price-badge">12$ <small>شهرياً</small> / 144$ <small>سنوياً</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7713863214" class="phone-link">7713863214</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>الأوفلاين:</strong> دعم مجاني 6 أشهر، تدريب وتنصيب أونلاين 200$. بعد السنة: تجديد 200$ للسنة.<br>
+          <strong>الأونلاين:</strong> دعم مجاني.
+        </div>
       </div>
     </article>
 
+    <!-- 9. اومكا -->
     <article class="card" style="--i:9">
       <div class="tab">
         <span class="tab__rank">09</span>
-        <h3 class="tab__zone">زيونة</h3>
-        <span class="tab__total">17 زيارة</span>
+        <h3 class="tab__zone">اومكا</h3>
+        <span class="tab__total">شركة الحلول المتكاملة</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 94%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">سبيدو</span>
-            <span class="stamp__sub">1 من أصل 6 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اخرى</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المحور</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ميركاتو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ڤالكونس</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">3,550,000 د.ع <small>سنوياً</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">لا يوجد</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:+9647711182084" class="phone-link">+964 771 118 2084</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>السنة الأولى:</strong> تركيب، تهيئة، تدريب (5 أيام onsite)، دعم فني، تحديثات (ضمن 1,500,000 من السعر الإجمالي).<br>
+          <strong>السنة الثانية وما بعدها:</strong> اشتراك Cloud 2,050,000 + صيانة 900,000 = 2,950,000 سنوياً.
+        </div>
       </div>
     </article>
 
+    <!-- 10. كبسولة -->
     <article class="card" style="--i:10">
       <div class="tab">
         <span class="tab__rank">10</span>
-        <h3 class="tab__zone">كرادة خارج</h3>
-        <span class="tab__total">16 زيارة</span>
+        <h3 class="tab__zone">كبسولة</h3>
+        <span class="tab__total">شركة كبسولة</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">الامير</span>
-            <span class="stamp__sub">7 من أصل 14 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">7</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:29%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الايهم</span>
-            <div class="bar-track"><div class="bar-fill" style="width:14%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الاداري</span>
-            <div class="bar-track"><div class="bar-fill" style="width:14%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill" style="width:14%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الصنوبر(نظام خاص)</span>
-            <div class="bar-track"><div class="bar-fill" style="width:14%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">اكثر من سستم</span>
-            <div class="bar-track"><div class="bar-fill" style="width:14%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">150,000 د.ع <small>سنوياً</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">لا يوجد</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7802884040" class="phone-link">7802884040</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب + صيانة + دعم طوال فترة الاشتراك. أونلاين. قائمة بالذكاء الاصطناعي، تسديدات المذاخر، معرفة المندوبين. عقد صيانة مجاني.
+        </div>
       </div>
     </article>
 
+    <!-- 11. كرمة سوفت -->
     <article class="card" style="--i:11">
       <div class="tab">
         <span class="tab__rank">11</span>
-        <h3 class="tab__zone">الاعظمية شارع الضباط</h3>
-        <span class="tab__total">15 زيارة</span>
+        <h3 class="tab__zone">كرمة سوفت</h3>
+        <span class="tab__total">Future of Tech</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 67%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">المربع</span>
-            <span class="stamp__sub">3 من أصل 13 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">بيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ميركاتو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كبسولة</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كارما سوفت</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام وصول</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">1,350,000 د.ع <small>مرة واحدة</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">موجود</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7704830683" class="phone-link">7704830683</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>يتضمن:</strong> تدريب لكل قسم مع امتحان + تنصيب + دعم 3 أشهر.<br>
+          <strong>الصيانة:</strong> أونلاين مجاني، موقعي 75,000.
+        </div>
       </div>
     </article>
 
+    <!-- 12. ميركاتو -->
     <article class="card" style="--i:12">
       <div class="tab">
         <span class="tab__rank">12</span>
-        <h3 class="tab__zone">الشعب</h3>
-        <span class="tab__total">14 زيارة</span>
+        <h3 class="tab__zone">ميركاتو</h3>
+        <span class="tab__total">شركة ميركاتو</span>
       </div>
       <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 71%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">سبيدو</span>
-            <span class="stamp__sub">2 من أصل 4 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الميزان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
+        <div class="field-row"><span class="field-tag field--med">صيدليات</span></div>
+        <div class="info-grid">
+          <span class="label">السعر</span><span class="value"><span class="price-badge">250,000 د.ع <small>سنوياً</small></span><br><span class="price-badge">125,000 <small>لسنة (اشتراك 3 سنوات)</small></span></span>
+          <span class="label">الأجهزة</span><span class="value">لا يوجد</span>
+          <span class="label">الهاتف</span><span class="value"><a href="tel:7719000808" class="phone-link">7719000808</a></span>
+        </div>
+        <div class="service-detail">
+          <strong>المميزات:</strong> الوصول لأكبر عدد من المذاكر والمجهزين وإرسال الطلبات إلكترونياً.
+        </div>
       </div>
     </article>
 
-    <article class="card" style="--i:13">
-      <div class="tab">
-        <span class="tab__rank">13</span>
-        <h3 class="tab__zone">جميلة شارع 71</h3>
-        <span class="tab__total">13 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">الامير</span>
-            <span class="stamp__sub">5 من أصل 12 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">5</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البيان + اودو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">البيان</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الامين المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">دكسف</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">الاداري</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو وخوارزمي</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:14">
-      <div class="tab">
-        <span class="tab__rank">14</span>
-        <h3 class="tab__zone">بغداد الجديدة</h3>
-        <span class="tab__total">12 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">المربع</span>
-            <span class="stamp__sub">5 من أصل 9 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">5</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">SAP</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ميركاتو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نظام خاص</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:15">
-      <div class="tab">
-        <span class="tab__rank">15</span>
-        <h3 class="tab__zone">ساحة الواثق</h3>
-        <span class="tab__total">11 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--med">طبي · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">كارما سوفت</span>
-            <span class="stamp__sub">9 من أصل 9 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">كارما سوفت</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">9</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:16">
-      <div class="tab">
-        <span class="tab__rank">16</span>
-        <h3 class="tab__zone">الاعظمية شارع سهام</h3>
-        <span class="tab__total">11 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">الخازن</span>
-            <span class="stamp__sub">2 من أصل 3 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">الخازن</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ايز (نظام اردني)</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:17">
-      <div class="tab">
-        <span class="tab__rank">17</span>
-        <h3 class="tab__zone">الكاظمية</h3>
-        <span class="tab__total">11 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 82%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">الامير</span>
-            <span class="stamp__sub">5 من أصل 8 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">الامير</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">5</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:18">
-      <div class="tab">
-        <span class="tab__rank">18</span>
-        <h3 class="tab__zone">الامين</h3>
-        <span class="tab__total">11 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 91%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">الرائد</span>
-            <span class="stamp__sub">2 من أصل 4 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">الرائد</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">ميركاتو</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">المربع</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:19">
-      <div class="tab">
-        <span class="tab__rank">19</span>
-        <h3 class="tab__zone">الاعظمية</h3>
-        <span class="tab__total">9 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 89%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">سبيدو</span>
-            <span class="stamp__sub">3 من أصل 6 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">سبيدو</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">3</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">eatix</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">نقطة</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">كارما سوفت</span>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:20">
-      <div class="tab">
-        <span class="tab__rank">20</span>
-        <h3 class="tab__zone">ساحة بيروت</h3>
-        <span class="tab__total">8 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--med">طبي · 62%</span></div>
-        
-          <div class="stamp">
-            <span class="stamp__eyebrow">الأكثر انتشارًا</span>
-            <span class="stamp__name">كارما سوفت</span>
-            <span class="stamp__sub">2 من أصل 4 حالة نظام معلن</span>
-          </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">كارما سوفت</span>
-            <div class="bar-track"><div class="bar-fill bar--top" style="width:100%"></div></div>
-            <span class="bar-count">2</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">السرور</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">دكسف</span>
-            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
-
-    <article class="card" style="--i:21">
-      <div class="tab">
-        <span class="tab__rank">21</span>
-        <h3 class="tab__zone">البنوك</h3>
-        <span class="tab__total">6 زيارة</span>
-      </div>
-      <div class="card__body">
-        <div class="field-row"><span class="field-tag field--comm">تجاري · 100%</span></div>
-        
-          <div class="stamp stamp--empty">
-            <span class="stamp__eyebrow">لا يوجد</span>
-            <span class="stamp__name">لا نظام منافس مسجّل</span>
-            <span class="stamp__sub">جميع الزيارات بلا نظام معلن</span>
-          </div>
-        
-      </div>
-    </article>
-
-    
-            <span class="bar-count">1</span>
-          </div></div>
-      </div>
-    </article>
   </div>
 
-
-   <h2 class="section-title">الأنظمة وجهة العمل الأكثر استخدامًا لها</h2>
-  <div class="sysfield-panel">
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">سبيدو</span>
-        <span class="field-tag field--comm">تجاري · 94%</span>
-        <span class="sysfield-n">31 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الامير</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">30 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">البيان</span>
-        <span class="field-tag field--comm">تجاري · 92%</span>
-        <span class="sysfield-n">26 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">المربع</span>
-        <span class="field-tag field--comm">تجاري · 81%</span>
-        <span class="sysfield-n">21 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">كارما سوفت</span>
-        <span class="field-tag field--med">طبي · 93%</span>
-        <span class="sysfield-n">15 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الخازن</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">13 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">نظام خاص</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">9 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">اخرى</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">5 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الاداري</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">5 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">ميركاتو</span>
-        <span class="field-tag field--med">طبي · 60%</span>
-        <span class="sysfield-n">5 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">حي زووم</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">4 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">بيان</span>
-        <span class="field-tag field--comm">تجاري · 75%</span>
-        <span class="sysfield-n">4 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">ڤالكونس</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">4 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">اودو</span>
-        <span class="field-tag field--comm">تجاري · 67%</span>
-        <span class="sysfield-n">3 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الميزان</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">3 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">ايڤو</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">3 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الخوارزمي</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">3 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">INVO</span>
-        <span class="field-tag field--food">غذائي · 50%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">السرور</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الامين</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">موارد</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">دكسف</span>
-        <span class="field-tag field--med">طبي · 50%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">eatix</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">كبسولة</span>
-        <span class="field-tag field--med">طبي · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">SAP</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الرائد</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">2 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">المربع + سبيدو</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">اداري</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">بوب بوكس</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">عراق سوفت</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">كيميا</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">نقطة</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">المحور</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">نظام كي</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">كوك بوكس</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">المعالج الاول</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">البسيط والرائد</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">اودي</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الايهم</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الصنوبر(نظام خاص)</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">اكثر من سستم</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الحوسب</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">سما اور</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">البيان + اودو</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">الامين المربع</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">سبيدو وخوارزمي</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">نظام لبناني</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">اومكا</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">بوبس</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">ايز (نظام اردني)</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
-
-      <div class="sysfield-row">
-        <span class="sysfield-name">نظام وصول</span>
-        <span class="field-tag field--comm">تجاري · 100%</span>
-        <span class="sysfield-n">1 حالة</span>
-      </div>
+  <!-- ===== COMPARISON TABLE ===== -->
+  <h2 class="section-title">جدول المقارنة السريع</h2>
+  <div class="comparison-table">
+    <table>
+      <thead>
+        <tr>
+          <th>النظام</th>
+          <th>الشركة</th>
+          <th>السعر (د.ع / $)</th>
+          <th>القطاع</th>
+          <th>الأجهزة</th>
+          <th>الدعم الأساسي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="sys-name">الأمين</td><td>الخيال</td><td>1,300$ (مرة)</td><td>توزيع، شركات</td><td>❌</td><td>تدريب + 3 أشهر</td></tr>
+        <tr><td class="sys-name">دكسف</td><td>Uruk</td><td>500–850$ (مرة)</td><td>صيدليات، سوبر ماركت</td><td>✅</td><td>تدريب + سنة صيانة</td></tr>
+        <tr><td class="sys-name">الميزان</td><td>protech solution</td><td>500–700$ (مرة)</td><td>صيدليات، SMEs</td><td>✅</td><td>تدريب + تحديثات</td></tr>
+        <tr><td class="sys-name">المربع</td><td>المربع</td><td>975,000 (مرة)</td><td>سوبر ماركت، تجزئة</td><td>✅</td><td>تدريب مجاني</td></tr>
+        <tr><td class="sys-name">الخازن</td><td>المعالج الأول</td><td>900,000 (مرة)</td><td>صيدليات، تجزئة</td><td>✅</td><td>تدريب + شهر دعم</td></tr>
+        <tr><td class="sys-name">الإداري</td><td>Future of Tech</td><td>450–1,000,000 (مرة)</td><td>توزيع، شركات</td><td>✅</td><td>تدريب + 3 أشهر</td></tr>
+        <tr><td class="sys-name">ERP</td><td>الهادي</td><td>1,750,000 (مرة)</td><td>—</td><td>✅</td><td>تدريب + 3 أشهر</td></tr>
+        <tr><td class="sys-name">الحوسب</td><td>Nine Soft</td><td>500,000 / 12$ شهرياً</td><td>صيدليات، سوبر ماركت</td><td>✅</td><td>6 أشهر (أوفلاين)</td></tr>
+        <tr><td class="sys-name">اومكا</td><td>الحلول المتكاملة</td><td>3,550,000 (سنوي)</td><td>صيدليات</td><td>❌</td><td>سنة كاملة</td></tr>
+        <tr><td class="sys-name">كبسولة</td><td>كبسولة</td><td>150,000 (سنوي)</td><td>صيدليات</td><td>❌</td><td>طوال الاشتراك</td></tr>
+        <tr><td class="sys-name">كرمة سوفت</td><td>Future of Tech</td><td>1,350,000 (مرة)</td><td>صيدليات</td><td>✅</td><td>تدريب + 3 أشهر</td></tr>
+        <tr><td class="sys-name">ميركاتو</td><td>ميركاتو</td><td>250,000 (سنوي)</td><td>صيدليات</td><td>❌</td><td>—</td></tr>
+      </tbody>
+    </table>
   </div>
 
+  <!-- ===== PRICING SUMMARY ===== -->
+  <h2 class="section-title">ملخص الأسعار ونماذج الدفع</h2>
+  <p class="pricing-intro">تتنوع نماذج الدفع بين <strong>الدفع لمرة واحدة</strong> (الأكثر شيوعاً) و <strong>الاشتراك السنوي</strong>، مع وجود نظامين فقط (الحوسب أونلاين وإيتكس) يقدمان اشتراكاً شهرياً.</p>
+
+  <div class="price-grid">
+    <div class="price-card price-card--highlight">
+      <span class="price-card__ribbon">الأعلى سعراً</span>
+      <div class="price-card__price">3,550,000 <span class="price-card__unit">د.ع / سنوي</span></div>
+      <div class="price-card__title">اومكا</div>
+      <ul><li>يشمل سنة كاملة من التركيب والتدريب والدعم</li><li>تجديد سنوي بـ 2,950,000 د.ع</li></ul>
+    </div>
+    <div class="price-card">
+      <div class="price-card__price">1,300<span class="price-card__unit">$</span></div>
+      <div class="price-card__title">الأمين</div>
+      <ul><li>دفعة واحدة، تدريب + 3 أشهر دعم</li></ul>
+    </div>
+    <div class="price-card">
+      <div class="price-card__price">150,000 <span class="price-card__unit">د.ع / سنوي</span></div>
+      <div class="price-card__title">كبسولة</div>
+      <ul><li>أقل اشتراك سنوي، دعم شامل طوال المدة</li></ul>
+    </div>
+    <div class="price-card">
+      <div class="price-card__price">12<span class="price-card__unit">$ / شهرياً</span></div>
+      <div class="price-card__title">الحوسب (أونلاين)</div>
+      <ul><li>نموذج الدفع الشهري الوحيد بين الأنظمة المنافسة</li></ul>
+    </div>
+  </div>
+
+  <!-- ===== AFTER-SALES & MAINTENANCE ===== -->
+  <h2 class="section-title">خدمات ما بعد البيع والصيانة</h2>
+  <div class="service-block">
+    <h3 class="service-block__title">عقود الصيانة والدعم</h3>
+    <ul>
+      <li><strong>دكسف:</strong> دعم مجاني على واتساب (كروب خاص)، ضمان مدى الحياة للبرنامج.</li>
+      <li><strong>المربع:</strong> صيانة أونلاين مجانية، ضمان أجهزة 6 أشهر.</li>
+      <li><strong>الإداري / كرمة سوفت:</strong> صيانة أونلاين مجانية، موقعي 75,000، عقود فني ومحاسبي.</li>
+      <li><strong>اومكا:</strong> السنة الأولى شاملة، التجديد السنوي: 2,950,000 (Cloud + صيانة).</li>
+      <li><strong>الميزان:</strong> بعد السنة: عقد سنوي 100$ أو زيارة 75$.</li>
+      <li><strong>الحوسب (أوفلاين):</strong> أول سنة مجانية، التجديد 200$ للسنة.</li>
+      <li><strong>الخازن:</strong> دعم مجاني أو بأجور، عقود شهرية حسب النظام.</li>
+      <li><strong>كبسولة:</strong> صيانة مجانية طوال الاشتراك.</li>
+      <li><strong>ERP:</strong> بعد 6 أشهر: 15,000 لكل شهر إضافي.</li>
+    </ul>
+    <p style="margin-top:12px;"><strong>ملاحظة:</strong> جميع الأنظمة تقدم تدريباً أساسياً، وتتفاوت فترات الدعم المجاني من شهر إلى سنة كاملة.</p>
+  </div>
+
+  <!-- ===== EXISTING SECTIONS (KEEP AS IS) ===== -->
   <h2 class="section-title">باقات وخدمات إضافية</h2>
   <p class="pricing-intro">إلى جانب استطلاع الأنظمة المنافسة، هذه الباقات المتاحة حاليًا — نظام إيتكس، أجهزة الدفع المجانية، ونظام الدفع الإلكتروني والتطبيق الخاص بالعملاء، إضافة إلى شاشة عرض المطبخ KDS.</p>
 
@@ -1642,9 +722,12 @@
       </div>
     </div>
   </div>
+
 </main>
 
-
+<footer>
+Abir Hafidh
+</footer>
 
 </body>
 </html>
